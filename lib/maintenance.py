@@ -7,6 +7,7 @@ MAINTENANCE_COMMANDS = {
     # "challenge",
     # "register",
     # "remove",
+    # "plutocracy"
 }
 
 

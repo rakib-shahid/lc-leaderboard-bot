@@ -1,5 +1,5 @@
 # leetcode_solution_refactored.py
-
+import asyncio
 import json
 import aiohttp
 import traceback
@@ -15,6 +15,7 @@ import requests
 from lib.maintenance import maintenance_check
 import lib.dbfuncs as dbfuncs
 from lib.dbfuncs import track_queries
+from lib.emojis import get_lang_emoji
 
 
 async def fetch_json(session: aiohttp.ClientSession, url: str):
@@ -246,6 +247,10 @@ class LeetcodeSolution(commands.Cog):
                             itx, language, code_text, problem_url
                         )
                         return
+                except asyncio.exceptions.TimeoutError:
+                    await itx.followup.send(
+                        f"LeetCode login :cookie: expired, try again soon."
+                    )
                 except Exception as e:
                     traceback.print_exc()
                     await itx.followup.send(
@@ -277,10 +282,11 @@ class LeetcodeSolution(commands.Cog):
         code = self.sanitize_code(code, language)
         title = self._extract_title(url) or "LeetCode Question"
 
+        lang_emoji = get_lang_emoji(self, language)
         embed = discord.Embed(
             title=title,
             url=url,
-            description=f"Author: {author}",
+            description=f"By {author} in {lang_emoji or language}",
             color=await get_diff_color(url),
             timestamp=discord.utils.utcnow(),
         )
@@ -311,7 +317,7 @@ class LeetcodeSolution(commands.Cog):
         too_large = len(snippet) > 4000
 
         if not too_large:
-            embed.description += f"\n\n||{snippet}||"
+            embed.description += f"\n||{snippet}||"
 
         class BookmarkButton(discord.ui.View):
             def __init__(self, user_id, problem_url):

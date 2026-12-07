@@ -6,6 +6,7 @@ import lib.dbfuncs as dbfuncs
 from lib.dbfuncs import track_queries
 from lib.maintenance import maintenance_check
 
+
 class AdminPoints(commands.Cog):
     def __init__(self, bot):
         self.bot = bot

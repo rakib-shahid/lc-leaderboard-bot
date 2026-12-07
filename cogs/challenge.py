@@ -14,7 +14,7 @@ import config
 
 
 async def get_question(user1, user2, difficulty=None):
-    difficulty_count = {"EASY": 870, "MEDIUM": 1819, "HARD": 817, None: 3506}
+    difficulty_count = {"EASY": 891, "MEDIUM": 1907, "HARD": 863, None: 3661}
     question_data = None
     while True:
         problem_number = random.randint(1, difficulty_count[difficulty])

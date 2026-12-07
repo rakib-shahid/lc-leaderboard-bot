@@ -45,7 +45,7 @@ class SelfRegister(commands.Cog):
                 return
 
             # check if user actually entered their leetcode username
-            url = f"{config.LC_SERVER_URL}/api/leetcode_ac"
+            url = f"{config.SERVER_URL}/api/leetcode_ac"
             headers = {"leetcode-username": leetcode_user}
             response = requests.get(url, headers=headers)
             if response.status_code != 200 or response.json().get("count") == 0:
