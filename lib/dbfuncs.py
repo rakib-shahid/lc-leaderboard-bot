@@ -440,7 +440,7 @@ def add_bookmark(cursor, discord_id, problem_url):
 
         slug = match.group(1)
 
-        check_url = f"https://leetcode.server.rakibshahid.com/select?titleSlug={slug}"
+        check_url = f"{config.LC_SERVER_URL}/select?titleSlug={slug}"
         response = requests.get(check_url)
 
         if response.status_code != 200:

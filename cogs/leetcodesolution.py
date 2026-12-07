@@ -18,8 +18,8 @@ from lib.dbfuncs import track_queries
 from lib.emojis import get_lang_emoji
 
 
-async def fetch_json(session: aiohttp.ClientSession, url: str):
-    async with session.get(url, timeout=10) as r:
+async def fetch_json(session: aiohttp.ClientSession, url: str, headers=None):
+    async with session.get(url, timeout=10, headers=headers) as r:
         r.raise_for_status()
         return await r.json()
 
@@ -237,6 +237,7 @@ class LeetcodeSolution(commands.Cog):
                         code_json = await fetch_json(
                             sess,
                             f"{config.LC_SERVER_URL}/api/scrapeSubmission/{latest['id']}",
+                            headers={"x-internal-key": config.INTERNAL_API_KEY},
                         )
                         language = self.normalize_language(latest["lang"])
                         code_text = code_json["code"]

@@ -48,7 +48,7 @@ class Lookup(commands.Cog):
         discord_name = None
         header_titles = ["discord-username", "leetcode-username"]
         for url, header_title in zip(urls, header_titles):
-            response = requests.get(url, headers={header_title: username})
+            response = requests.get(url, headers={header_title: username}, timeout=15)
             try:
                 if response.status_code == 200:
                     data = response.json()
@@ -84,6 +84,7 @@ class Lookup(commands.Cog):
                     leetcode_ac_response = requests.get(
                         leetcode_ac_url,
                         headers={"leetcode-username": data["leetcode_username"]},
+                        timeout=15,
                     )
                     leetcode_ac = []
                     if leetcode_ac_response.status_code == 200:
@@ -136,7 +137,7 @@ class Lookup(commands.Cog):
             except Exception as e:
                 traceback.print_exc()
         # get user challenge stats
-        if ":catsad:" not in description:
+        if discord_name:  # only when a user was found
             challenge_stats = dbfuncs.get_user_challenge_stats(discord_name)
             wins, losses, quits = challenge_stats
             description += f":crossed_swords: Challenge Stats:\n{wins} {'win' if wins == 1 else 'wins'}, {losses} {'loss' if losses == 1 else 'losses'}, {quits} {'quit' if quits == 1 else 'quits'}"
